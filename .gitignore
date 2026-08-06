@@ -1,0 +1,16 @@
+# Dependencies
+**/node_modules/
+
+# Environment
+**/.env
+
+# Hardhat
+**/artifacts/
+**/cache/
+
+# Frontend build
+**/dist/
+**/build/
+
+# Logs
+npm-debug.log*
