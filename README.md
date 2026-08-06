@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Voting DApp – Secure, Single-Election Smart Contract Architecture
 ### **Project Overview**
 * This project is a decentralized voting application (DApp) built using Ethereum smart contracts, Hardhat, React (Vite), and MetaMask.
@@ -130,3 +131,6 @@ voting_dapp/
 - Clean separation of concerns
 - Strong interview / evaluation justification
 
+=======
+# decentralized-voting-dapp
+>>>>>>> 6df62727f67daa4cc7bbfef3ccd44d3cd38ce323
