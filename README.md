@@ -154,6 +154,6 @@ Open the application in your browser and connect your MetaMask wallet.
 - Immutable blockchain records
 - Transparent vote verification
 
----
+
 
 
