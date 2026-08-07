@@ -1,136 +1,166 @@
-<<<<<<< HEAD
-# Voting DApp – Secure, Single-Election Smart Contract Architecture
-### **Project Overview**
-* This project is a decentralized voting application (DApp) built using Ethereum smart contracts, Hardhat, React (Vite), and MetaMask.
-It is designed with a security-first, immutable architecture, where each election is represented by a separate smart contract deployment.
-* The system deliberately avoids contract reuse or state resets to ensure:
-    - Clean election boundaries
-    - Strong auditability
-    - No vote or identity leakage
-    - Realistic blockchain behavior
-### **Core Design Philosophy:**
-> **One smart contract = One election**  
-> **New election = New contract deployment**
-* Once the election ends:
-    - The contract becomes immutable
-    - Results are permanently stored on-chain
-    - A new election requires deploying a fresh contract
-* This mirrors real-world blockchain governance systems.
-### **High-Level Architecture**
-### Components:
-1. **Smart Contract (Solidity):**
-    - Controls election lifecycle
-    - Enforces admin authority on-chain
-    - Handles registration, voting, and result storage
-2. **Backend (Hardhat):**
-    - Used only for contract deployment
-    - Runs on a persistent local blockchain (localhost)
-    - Never accessed directly by the frontend
-3. **Frontend (React+Vite):**
-    - Connects to MetaMask
-    - Interacts with deployed contracts
-    - Dynamically switches between elections using contract addresses
-4. **Wallet (MetaMask):**
-    - Provides identity
-    - Signs transactions
-    - Determines admin authority via msg.sender
+# 🗳️ Decentralized Voting DApp
 
-### **Security Model**
-- **Admin Security:**
-    - The admin is the wallet that deploys the contract
-    - Admin privileges are enforced on-chain
-    - UI visibility does not grant permissions
-- **Voter Identity Protection:**
-    - Voter Identity Protection
-    - Voters register using a hashed identity
-    - Identity hash includes:
-        - Registration number
-        - Name
-        - Event-specific salt (eventSalt)
-    - Prevents identity reuse across elections
-### **Voter Lifecycle:**
-1. **Deploy New Election:**
+A decentralized voting application built using **Solidity**, **React (Vite)**, **Hardhat**, **Ethers.js**, and **MetaMask**. The application provides a secure, transparent, and tamper-resistant voting system on the Ethereum blockchain, enabling administrators to manage elections and users to cast votes securely.
+
+---
+
+## 🚀 Features
+
+- Secure blockchain-based voting
+- One smart contract per election
+- Candidate registration and management
+- Secure voter registration
+- One vote per registered voter
+- Transparent vote counting
+- MetaMask wallet integration
+- Ethereum Sepolia Testnet deployment
+
+---
+
+## 🛠️ Tech Stack
+
+### Blockchain
+- Solidity
+- Ethereum Sepolia Testnet
+- Hardhat
+- Ethers.js
+
+### Frontend
+- React
+- Vite
+- JavaScript
+- CSS
+
+### Wallet
+- MetaMask
+
+### Development Tools
+- Git
+- GitHub
+- Alchemy
+- Vercel
+
+---
+
+## 📁 Project Structure
+
+```text
+decentralized-voting-dapp
+│
+├── contracts_backend
+│   ├── contracts
+│   │   └── VotingElection.sol
+│   ├── scripts
+│   │   └── deploy.js
+│   ├── hardhat.config.js
+│   └── package.json
+│
+├── voting_dapp_frontend
+│   ├── src
+│   ├── public
+│   ├── package.json
+│   └── vite.config.js
+│
+└── README.md
+```
+
+---
+
+## ⚙️ Installation
+
+### Clone the Repository
+
 ```bash
-npx hardhat node
-npx hardhat run scripts/deploy.js --network localhost
-```
-   - Deploys a new VotingElection contract
-   - Prints a new contract address
-   - Deployer wallet becomes admin
-2. **Activate Election:**
-    - Admin pastes deployed contract address into the UI
-    - Frontend switches context to this address
-    - Election state starts as Created
-3. **Admin Actions:**
-    - Add candidates
-    - Start registration phase
-    - Start voting phase
-    - End election
-4. **Voter Actions:**
-    - Register during registration phase
-    - Vote during voting phase
-    - View results after election ends
-5. **End Election:**
-    - Election state becomes Ended
-    - Contract becomes read-only forever
-    - Results remain permanently accessible
-6. **Start New Election:**
-    - Repeat deployment process:
-    ```bash
-    npx hardhat run scripts/deploy.js    
-    ```
-    - **Paste new address → new election begins**
-    - **Old election remains untouched.**
-
-### Project Structure
-```css
-voting_dapp/
-│
-├── contracts/
-│   └── VotingElection.sol
-│
-├── scripts/
-│   └── deploy.js
-│
-├── voting_dapp_frontend/
-│   └── src/
-│       ├── components/
-│       │   ├── AdminPanel.jsx
-│       │   ├── VoterPanel.jsx
-│       │   └── WalletConnect.jsx
-│       │
-│       ├── context/
-│       │   └── ElectionContext.jsx
-│       │
-│       ├── hooks/
-│       │   └── useWallet.js
-│       │
-│       ├── contract/
-│       │   ├── abi.json
-│       │   └── config.js
-│       │
-│       ├── App.jsx
-│       ├── main.jsx
-│       └── index.css
+git clone https://github.com/AmlanPandey/decentralized-voting-dapp.git
+cd decentralized-voting-dapp
 ```
 
-### Common Pitfalls (Avoided by Design):
-| Issue              | How it’s prevented        |
-| ------------------ | ------------------------- |
-| Vote leakage       | New contract per election |
-| Identity reuse     | Event-specific salt       |
-| Admin spoofing     | `msg.sender` enforcement  |
-| Phantom contracts  | Persistent Hardhat node   |
-| UI authority abuse | On-chain validation       |
-| State reset bugs   | No reset logic            |
+### Install Backend Dependencies
 
-### Why This Architecture Was Chosen
-- Matches real blockchain governance systems
-- Easier to audit and reason about
-- Avoids dangerous state reuse
-- Clean separation of concerns
-- Strong interview / evaluation justification
+```bash
+cd contracts_backend
+npm install
+```
 
-=======
-# decentralized-voting-dapp
->>>>>>> 6df62727f67daa4cc7bbfef3ccd44d3cd38ce323
+### Install Frontend Dependencies
+
+```bash
+cd ../voting_dapp_frontend
+npm install
+```
+
+---
+
+## 🚀 Deploy Smart Contract
+
+Configure your `.env` file inside `contracts_backend`:
+
+```env
+SEPOLIA_RPC_URL=YOUR_SEPOLIA_RPC_URL
+PRIVATE_KEY=YOUR_WALLET_PRIVATE_KEY
+```
+
+Deploy the contract:
+
+```bash
+npx hardhat run scripts/deploy.js --network sepolia
+```
+
+After deployment, copy the generated contract address.
+
+---
+
+## ⚙️ Configure Frontend
+
+Update the deployed contract address in:
+
+```javascript
+config.js
+
+export const CONTRACT_ADDRESS = "YOUR_DEPLOYED_CONTRACT_ADDRESS";
+```
+
+---
+
+## ▶️ Run the Application
+
+```bash
+cd voting_dapp_frontend
+npm run dev
+```
+
+Open the application in your browser and connect your MetaMask wallet.
+
+---
+
+## 🔒 Smart Contract Features
+
+- Election creation
+- Candidate management
+- Voter registration
+- Secure vote casting
+- Election status management
+- Result declaration
+- Immutable vote records
+
+---
+
+## 🛡️ Security Features
+
+- Wallet-based authentication using MetaMask
+- Admin-controlled election management
+- One vote per registered voter
+- On-chain vote storage
+- Immutable blockchain records
+- Transparent vote verification
+
+---
+
+## 🔮 Future Enhancements
+
+- Multi-election dashboard
+- Election analytics
+- Mobile responsive interface
+- IPFS integration
+- Smart contract verification on Etherscan
+- Role-based access management
