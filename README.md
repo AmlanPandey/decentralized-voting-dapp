@@ -71,7 +71,7 @@ decentralized-voting-dapp
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/AmlanPandey/decentralized-voting-dapp.git
+git clone https://github.com/AmlanPandey/decentralized-voting-dapp
 cd decentralized-voting-dapp
 ```
 
