@@ -156,11 +156,4 @@ Open the application in your browser and connect your MetaMask wallet.
 
 ---
 
-## 🔮 Future Enhancements
 
-- Multi-election dashboard
-- Election analytics
-- Mobile responsive interface
-- IPFS integration
-- Smart contract verification on Etherscan
-- Role-based access management
